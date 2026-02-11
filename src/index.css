@@ -1,0 +1,405 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 140 30% 6%;
+    --foreground: 0 0% 100%;
+    --card: 140 25% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 140 30% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 142 76% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 140 20% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 140 15% 18%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 140 20% 18%;
+    --input: 140 20% 18%;
+    --ring: 142 76% 45%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Game-like Typography */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.font-game {
+  font-family: 'Cinzel', serif;
+}
+
+/* ===== WALKING ANIMATIONS ===== */
+@keyframes walk {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg) scaleY(1);
+  }
+  25% {
+    transform: translateY(-5px) rotate(3deg) scaleY(0.95);
+  }
+  50% {
+    transform: translateY(0) rotate(-3deg) scaleY(1);
+  }
+  75% {
+    transform: translateY(-5px) rotate(3deg) scaleY(0.95);
+  }
+}
+
+@keyframes dust-fade {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(0.3);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-8px) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-15px) scale(1.2);
+  }
+}
+
+.animate-walk {
+  animation: walk 0.25s ease-in-out infinite;
+}
+
+/* ===== FLOATING ANIMATIONS ===== */
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+  }
+  25% { 
+    transform: translateY(-6px) rotate(1deg); 
+  }
+  50% { 
+    transform: translateY(-3px) rotate(0deg); 
+  }
+  75% { 
+    transform: translateY(-8px) rotate(-1deg); 
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    opacity: 0.6; 
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.6));
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1; 
+    filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.9));
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% { 
+    opacity: 0; 
+    transform: scale(0) rotate(0deg); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1) rotate(180deg); 
+  }
+}
+
+@keyframes grass-sway {
+  0%, 100% { 
+    transform: skewX(-1deg) rotate(-1deg); 
+  }
+  50% { 
+    transform: skewX(1deg) rotate(1deg); 
+  }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { 
+    transform: translateY(0); 
+  }
+  50% { 
+    transform: translateY(-5px); 
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility Classes */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-grass-sway {
+  animation: grass-sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 1.5s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+/* Game World Background - Darker forest */
+.game-world {
+  background: 
+    radial-gradient(ellipse at 30% 100%, rgba(34, 100, 50, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(34, 100, 50, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(20, 60, 30, 0.3) 0%, transparent 60%),
+    linear-gradient(180deg, #08140c 0%, #0d1f14 30%, #0a1810 70%, #06100a 100%);
+  position: relative;
+}
+
+/* Grass Pattern */
+.grass-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 4px,
+      rgba(34, 120, 60, 0.02) 4px,
+      rgba(34, 120, 60, 0.02) 8px
+    );
+}
+
+/* Location Nodes */
+.location-node {
+  @apply relative flex flex-col items-center justify-center;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.location-node.visited .node-icon {
+  background: rgba(34, 197, 94, 0.25);
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+}
+
+.location-node.current .node-icon {
+  background: rgba(251, 191, 36, 0.4);
+  border-color: rgba(251, 191, 36, 0.9);
+  box-shadow: 
+    0 0 30px rgba(251, 191, 36, 0.6),
+    0 0 60px rgba(251, 191, 36, 0.3),
+    inset 0 0 20px rgba(251, 191, 36, 0.2);
+  animation: bounce-gentle 0.8s ease-in-out infinite;
+}
+
+.node-icon {
+  @apply w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-xl md:text-2xl;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.location-node:hover .node-icon {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Section Cards */
+.game-card {
+  @apply relative p-4 md:p-5 rounded-xl;
+  background: linear-gradient(135deg, 
+    rgba(18, 45, 28, 0.95) 0%, 
+    rgba(10, 28, 16, 0.98) 100%
+  );
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.game-card:hover {
+  border-color: rgba(34, 197, 94, 0.35);
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(34, 197, 94, 0.3) 20%, 
+    rgba(34, 197, 94, 0.6) 50%, 
+    rgba(34, 197, 94, 0.3) 80%, 
+    transparent 100%
+  );
+  border-radius: 2px 2px 0 0;
+}
+
+/* Decorative Elements */
+.tree-decoration {
+  @apply absolute text-3xl md:text-5xl;
+  opacity: 0.4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.rock-decoration {
+  @apply absolute text-xl md:text-3xl;
+  opacity: 0.5;
+}
+
+.flower-decoration {
+  @apply absolute text-lg md:text-xl;
+  opacity: 0.6;
+}
+
+/* Joystick Styles */
+.joystick-container {
+  @apply fixed bottom-6 left-6 w-24 h-24 rounded-full z-50 select-none;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  touch-action: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.joystick-knob {
+  @apply absolute w-9 h-9 rounded-full cursor-grab active:cursor-grabbing;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(22, 163, 74, 1));
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.5);
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+}
+
+/* Keyboard Hints */
+.key {
+  @apply px-2 py-0.5 rounded text-xs font-bold;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08));
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.4), 0 0 5px rgba(255,255,255,0.1);
+  color: white;
+}
+
+/* Progress Indicator */
+.progress-pill {
+  @apply flex items-center gap-2 px-4 py-2 rounded-full;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.progress-dot {
+  @apply w-2.5 h-2.5 rounded-full transition-all duration-300;
+}
+
+.progress-dot.completed {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+.progress-dot.current {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.7);
+  animation: pulse-glow 1s ease-in-out infinite;
+  transform: scale(1.2);
+}
+
+.progress-dot.pending {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.5), rgba(22, 163, 74, 0.5));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.7), rgba(22, 163, 74, 0.7));
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .joystick-container {
+    @apply w-20 h-20;
+  }
+  
+  .joystick-knob {
+    @apply w-8 h-8;
+  }
+  
+  .tree-decoration {
+    @apply text-2xl;
+  }
+  
+  .node-icon {
+    @apply w-12 h-12 text-lg;
+  }
+}
+
+/* Selection prevention for game feel */
+.game-world {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-world * {
+  -webkit-tap-highlight-color: transparent;
+}
